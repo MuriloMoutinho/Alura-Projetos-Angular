@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador</title>
+    <style>
+        body{
+            background-color: rgb(23, 124, 158);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        header{
+            color: white;
+            text-align: center;
+        }
+        section{
+            background-color: white;
+            width: 320px;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 1px 1px 1px 1px;
+            margin: auto;
+        }
+        footer{
+            color: white;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Vamos Contar</h1>
+    </header>
+
+    <section>
+        <div>
+            <label>Inicio: <input type="number" name="inicio" id="inicio"></label> <br>
+            <label>Fim: <input type="number" name="fim" id="fim"></label> <br>
+            <label>Passo: <input type="number" name="passo" id="passo"></label> <br>
+            <input type="button" value="Enviar" name="env" id="env" onclick="contar()">
+        </div>
+        <div id="result">
+            Preparando o resultado...
+        </div>
+    </section>
+
+    <script>
+        function contar(){
+        var ini = window.document.getElementById('inicio').value;
+        var fim = window.document.getElementById('fim').value;
+        var pass = window.document.getElementById('passo').value;
+        var resu = window.document.getElementById('result');
+        if(ini.length == 0 || fim.length == 0 || pass.length ==0){
+            resu.innerHTML='Impossivel contar'
+        } else{
+            var i = Number(ini);
+            var f = Number(fim);
+            var p = Number(pass);
+            resu.innerHTML='Contando: <br>'
+            if(p==0){
+                window.alert('passo 0 invalido, considerando passo=1')
+                p=1;
+            }
+
+            if (i<f){
+            for(c = i;c<=f;c+=p){
+                resu.innerHTML+=`${c} \u{1F449}`}
+            } else {
+                for(l = i;l>=f;l-=p){
+                    resu.innerHTML+=`${l} \u{1F449}`
+                }
+            }
+        }
+         resu.innerHTML+='\u{1F3C1}'
+    }
+
+    </script>
+
+</body>
+</html>

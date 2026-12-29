@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Verificador de idade</title>
+</head>
+<body>
+
+    <header>
+    <h1>Verificador de idade</h1>
+    </header>
+
+<main>
+    <div><p>
+        <label> Ano de Nascimento <input type="number" name="anodn" id="anodn" min="0"></label> <br>
+    </p><p>
+        <span>Sexo: </span>
+        <label><input type="radio" name="radios" id="mas" checked>Masculino</label>
+        <label><input type="radio"name="radios" id="fem">Feminino</label> <br>
+    </p><p>
+        <input type="button" value="Enviar" onclick="resultados()">
+    </p ></div>
+
+    <div id="resultado">Envie os dados para receber um resultado</div>
+</main>
+
+<script src="java.js"></script>
+
+
+</body>
+</html>

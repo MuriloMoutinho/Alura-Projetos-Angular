@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criador de Tabuads</title>
+    <style>
+        body{
+            background-color: rgb(73, 141, 208);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        header{
+            color: white;
+            text-align: center;
+        }
+        section{
+            background-color: white;
+            width: 320px;
+            margin: auto;
+            border-radius: 5px;
+            box-shadow: 1px 1px 1px 1px;
+            padding: 20px;
+        }
+        footer{
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Criador de Tabuadas</h1>
+    </header>
+    
+    <section>
+        <div> 
+            <label>Número: <input type="number" id="num" name="num"></label> 
+            <input type="button" onclick="tab()" value="Gerar tabuada">
+
+        </div>
+        <div id="resul"> 
+            <select name="tabu" id="tabu" size="10">
+                <option >Digite um número acima</option>
+            </select>
+        </div>
+    </section>
+
+    <script>
+        function tab(){
+            var ta = window.document.getElementById('tabu')
+            var r = 0;
+
+            if (window.document.getElementById('num').value.length == 0){
+                window.alert('digite um numero')
+            } else {
+                var nu = Number(window.document.getElementById('num').value);
+                ta.innerHTML=''
+                
+                for(i=0;i<=10;i++){
+                var item = window.document.createElement('option')
+                item.text=`${nu} x ${i} = ${nu*i}`
+                ta.appendChild(item);
+            }}}
+    </script>
+ 
+</body>
+</html>
